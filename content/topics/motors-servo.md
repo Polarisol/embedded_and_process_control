@@ -56,56 +56,48 @@ The servo has its own driver inside, so we don't need a driver module. But:
 - One small SG90 is fine on VBUS. For **two or more servos**, or bigger ones, use a separate 5 V supply (a 4 × AA pack, or a 5 V phone charger module) and connect its GND to the Nano's GND. Servos can pull a big current for a moment, and the board may reset.
 - The 3.3 V signal from D9 is fine: servos understand it.
 
-## The code: making the pulse ourselves
+## The code: the ESP32Servo library
 
-A servo just wants a pulse every 20 ms, so we can make it ourselves with `digitalWrite()` and `delayMicroseconds()`. This works on any board, needs no library, and shows exactly what's going on:
+The easiest way to drive a servo is with a **servo library**. It makes the 20 ms pulses for us **in the background**, using the chip's PWM hardware, so our program is free to do other things. For the ESP32 the common one is **ESP32Servo**: install it from the **Library Manager** (search for "ESP32Servo").
+
+In this example a **potentiometer** on **A0** (see the Sensors unit) controls the servo: turn the knob and the horn follows it.
 
 ```c
+#include <ESP32Servo.h>
+
 const int SERVO_PIN = D9;
+const int POT_PIN = A0;
 
-// Send one pulse for this angle, then wait for the rest of the 20 ms.
-// Call it again and again: a servo needs a pulse every 20 ms.
-void servoPulse(int angle) {
-  int width = map(angle, 0, 180, 500, 2400);   // in microseconds
-  digitalWrite(SERVO_PIN, HIGH);
-  delayMicroseconds(width);
-  digitalWrite(SERVO_PIN, LOW);
-  delayMicroseconds(20000 - width);
-}
-
-// Hold the servo at an angle for some time.
-void servoGoTo(int angle, int ms) {
-  for (int t = 0; t < ms; t += 20) {
-    servoPulse(angle);
-  }
-}
+Servo myServo;
 
 void setup() {
-  pinMode(SERVO_PIN, OUTPUT);
+  myServo.attach(SERVO_PIN, 500, 2400);   // pulse width for 0° and 180°, in µs
 }
 
 void loop() {
-  servoGoTo(0, 1000);
-  servoGoTo(90, 1000);
-  servoGoTo(180, 1000);
-
-  // a slow sweep back to 0°: one degree every 20 ms
-  for (int angle = 180; angle >= 0; angle--) {
-    servoPulse(angle);
-  }
+  int value = analogRead(POT_PIN);           // 0 to 4095 (12-bit on the ESP32)
+  int angle = map(value, 0, 4095, 0, 180);   // turn it into an angle
+  myServo.write(angle);
+  delay(15);                                 // give the servo time to get there
 }
 ```
 
-`map()` turns the angle (0 to 180) into a pulse width (500 to 2400 µs). The same code drives a **continuous** servo: `servoGoTo(90, 2000)` stops it, `servoGoTo(0, 2000)` spins it at full speed one way, `servoGoTo(180, 2000)` the other way, and values close to 90 (like 80 or 100) spin it slowly.
+- `#include <ESP32Servo.h>` brings in the library, and `Servo myServo;` creates a servo object.
+- `myServo.attach(SERVO_PIN, 500, 2400)` connects it to D9 and tells it the pulse widths for 0° and 180° (0.5 ms and 2.4 ms, as above).
+- `analogRead()` gives a number from **0 to 4095**, because the ESP32's analog input is 12-bit. `map()` turns it into an angle from 0 to 180.
+- `myServo.write(angle)` sets the angle. From now on the library keeps sending the right pulse every 20 ms by itself.
 
-The downside is that while the board is busy making pulses, it can't do much else. For bigger projects, use a **servo library**, which makes the pulses in the background with the chip's PWM hardware. For the ESP32 the common one is **ESP32Servo** (install it from the Library Manager). It gives you `myServo.attach(pin)` and `myServo.write(angle)`. On the Nano ESP32, some ESP32 libraries expect the chip's own GPIO numbers instead of the D numbers printed on the board. If the servo doesn't move, choose **Tools → Pin Numbering → By GPIO number (legacy)** and use GPIO **18**, which is the pin labelled D9.
+The same code drives a **continuous** servo: `write(90)` stops it, `write(0)` spins it at full speed one way, `write(180)` the other way, and values close to 90 (like 80 or 100) spin it slowly. So with a continuous servo, the knob sets the speed and direction.
+
+> **If the servo doesn't move:** on the Nano ESP32, some ESP32 libraries expect the chip's own GPIO numbers instead of the D numbers printed on the board. Choose **Tools → Pin Numbering → By GPIO number (legacy)** and use `const int SERVO_PIN = 18;`, which is the pin labelled D9.
 
 ## Summary
 
 - A **servo** has a motor, gears, a potentiometer and a control chip inside. A **pulse** every 20 ms sets it: about 0.5 ms for 0°, 1.5 ms for 90° and 2.4 ms for 180°.
 - A **continuous servo** has no position feedback: the same pulse sets its **speed and direction**, and 1.5 ms means stop.
+- The **ESP32Servo** library makes the pulses in the background: `attach()` the pin once, then `write()` an angle from 0 to 180.
 
 ## Challenges
 
-1. **Knob-controlled servo:** connect a potentiometer to A0 (see the Sensors unit) and make the servo follow the knob. Use `map()` to turn the `analogRead()` value into an angle.
-2. **Find the stop:** with a continuous servo, find the exact pulse width (in µs) where it stops completely. Is it exactly 1500 µs?
+1. **Smooth follower:** instead of jumping straight to the knob's angle, make the servo move towards it **one degree at a time**, with a short `delay()` between steps.
+2. **Find the stop:** with a continuous servo, find the exact pulse width (in µs) where it stops completely. Use `myServo.writeMicroseconds(1500)` and try values around it. Is it exactly 1500 µs?
