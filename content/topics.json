@@ -72,6 +72,35 @@
         },
         "state-machines"
       ]
+    },
+    {
+      "title": "Lesson 6",
+      "title_he": "שיעור 6",
+      "blurb": "Reading the world: the Nano ESP32 digital and analog pins, waves, the potentiometer and the LDR, and the servo motor.",
+      "blurb_he": "קוראים את העולם: הפינים הדיגיטליים והאנלוגיים של ה־Nano ESP32, גלים, פוטנציומטר ו־LDR, ומנוע סרוו.",
+      "items": [
+        {
+          "unit": "microcontrollers",
+          "only": [
+            "topics/microcontrollers-nano-esp32-digital.md",
+            "topics/microcontrollers-nano-esp32-analog.md",
+            "topics/microcontrollers-waves.md"
+          ]
+        },
+        {
+          "unit": "sensors",
+          "only": [
+            "topics/sensors-potentiometer.md",
+            "topics/sensors-ldr.md"
+          ]
+        },
+        {
+          "unit": "motors",
+          "only": [
+            "topics/motors-servo.md"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
