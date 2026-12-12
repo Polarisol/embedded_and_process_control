@@ -12,9 +12,9 @@ Every byte is sent inside its own frame:
 | **Start bit** | 1 | always `0` | The falling edge tells the receiver "a character begins now" and lets it synchronise |
 | **Data bits** | 5–9 (usually 8) | the data | Sent **LSB first** (bit 0 first, bit 7 last) |
 | **Parity bit** | 0 or 1 | `0` / `1` | Optional simple error check (see below) |
-| **Stop bit(s)** | 1, 1.5 or 2 | always `1` | Returns the line to high so the next start bit's falling edge can be seen |
+| **Stop bit(s)** | 1 or 2 | always `1` | Returns the line to high so the next start bit's falling edge can be seen |
 
-![One UART frame: idle, start bit, data bits LSB first, optional parity, stop bit](assets/serial/frame-structure.svg)
+![One UART frame: idle, start bit, data bits LSB first, optional parity, one or two stop bits](assets/serial/frame-structure.svg)
 
 ### How the receiver reads it
 
