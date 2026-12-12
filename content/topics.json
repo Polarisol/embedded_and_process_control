@@ -101,6 +101,27 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Lesson 7",
+      "title_he": "שיעור 7",
+      "blurb": "Talking to the board: serial communication from the frame to Arduino and PySide, then driving loads with a MOSFET and the DC motor.",
+      "blurb_he": "מדברים עם הלוח: תקשורת טורית מהמסגרת ועד Arduino ו־PySide, ואז מפעילים עומסים עם MOSFET ומנוע DC.",
+      "items": [
+        "serial-communication",
+        {
+          "unit": "electronics",
+          "only": [
+            "topics/electronics-mosfets.md"
+          ]
+        },
+        {
+          "unit": "motors",
+          "only": [
+            "topics/motors-dc.md"
+          ]
+        }
+      ]
     }
   ],
   "topics": [
