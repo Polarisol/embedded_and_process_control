@@ -67,7 +67,7 @@ Not every bit carries data. With 8N1, 8 of the 10 bits are data, so the **effici
 
 ## Example: sending `"Hi\n"` in 8N1
 
-The string `"Hi\n"` is three characters, so it travels as **three frames**, one after another. Each frame is: start bit `0`, the 8 data bits **LSB first**, stop bit `1`.
+The string `"Hi\n"` is three characters, so it travels as **three frames**, one after another. Each frame is: start bit `0`, the 8 data bits **LSB first**, stop bit `1`. The line does **not** go back to idle between the frames: the stop bit is already high, so the next start bit can follow it right away. Idle only appears when the sender has nothing more to send.
 
 | Char | Hex | Binary (MSB…LSB) | Data bits LSB first (D0…D7) | Frame on the wire (Start, D0…D7, Stop) |
 |------|-----|------------------|-----------------------------|----------------------------------------|
@@ -75,7 +75,7 @@ The string `"Hi\n"` is three characters, so it travels as **three frames**, one 
 | `'i'` | `0x69` | `0110 1001` | `1001 0110` | `0 1001 0110 1` |
 | `'\n'` | `0x0A` | `0000 1010` | `0101 0000` | `0 0101 0000 1` |
 
-![The three 8N1 frames of "Hi\n": 'H' (0x48), 'i' (0x69) and '\n' (0x0A), each with a start bit, 8 data bits LSB first and a stop bit](assets/serial/frame-Hi-newline-8N1.svg)
+![The three 8N1 frames of "Hi\n" sent back to back on one line: 'H' (0x48), 'i' (0x69) and '\n' (0x0A), each with a start bit, 8 data bits LSB first and a stop bit, with idle only before the first frame and after the last](assets/serial/frame-Hi-newline-8N1.svg)
 
 Three characters = 3 × 10 = **30 bits** on the wire, of which 24 are data. At 9600 baud that takes 30 × 104.17 µs ≈ **3.13 ms**.
 
