@@ -65,59 +65,19 @@ The **baud rate** is the number of bits (symbols) per second on the line. Both s
 
 Not every bit carries data. With 8N1, 8 of the 10 bits are data, so the **efficiency** is 8 / 10 = **80 %**. With 8E2 it is 8 / 12 ≈ 67 %.
 
-## Example 1: the letter `'A'` in 8N1
+## Example: sending `"Hi\n"` in 8N1
 
-`'A'` = `0x41` = `0100 0001` in binary (bit 7 … bit 0).
+The string `"Hi\n"` is three characters, so it travels as **three frames**, one after another. Each frame is: start bit `0`, the 8 data bits **LSB first**, stop bit `1`.
 
-Sent LSB first, the data bits are `D0…D7` = `1 0 0 0 0 0 1 0`.
+| Char | Hex | Binary (MSB…LSB) | Data bits LSB first (D0…D7) | Frame on the wire (Start, D0…D7, Stop) |
+|------|-----|------------------|-----------------------------|----------------------------------------|
+| `'H'` | `0x48` | `0100 1000` | `0001 0010` | `0 0001 0010 1` |
+| `'i'` | `0x69` | `0110 1001` | `1001 0110` | `0 1001 0110 1` |
+| `'\n'` | `0x0A` | `0000 1010` | `0101 0000` | `0 0101 0000 1` |
 
-![Waveform of 'A' (0x41) in 8N1](assets/serial/frame-A-8N1.svg)
+![The three 8N1 frames of "Hi\n": 'H' (0x48), 'i' (0x69) and '\n' (0x0A), each with a start bit, 8 data bits LSB first and a stop bit](assets/serial/frame-Hi-newline-8N1.svg)
 
-10 bits on the wire for one byte. At 9600 baud this frame takes 10 × 104.17 µs ≈ 1.04 ms.
-
-## Example 2: the letter `'C'` in 8E1 (even parity)
-
-`'C'` = `0x43` = `0100 0011`. Data bits LSB first: `1 1 0 0 0 0 1 0`.
-
-The data contains **three** `1`s (odd), so for even parity the parity bit is **`1`**, making the total four.
-
-![Waveform of 'C' (0x43) in 8E1](assets/serial/frame-C-8E1.svg)
-
-With **odd** parity the same byte would get parity bit `0`.
-
-If noise flips `D2` from `0` to `1`, the receiver counts five `1`s (data + parity) – an odd number – and reports a **parity error**.
-
-## Example 3: the letter `'K'` in 7O1 (7 data bits, odd parity)
-
-`'K'` = `0x4B` = `100 1011` (7 bits). Data bits LSB first: `1 1 0 1 0 0 1`.
-
-The data contains **four** `1`s (even), so for odd parity the parity bit is **`1`**.
-
-![Waveform of 'K' (0x4B) in 7O1](assets/serial/frame-K-7O1.svg)
-
-Notice that the parity bit and the stop bit are both `1`, so the line simply stays high until the next start bit.
-
-## Example 4: decode a frame (8N1)
-
-A logic analyser shows these bits, from the start bit to the stop bit:
-
-![A captured 8N1 frame](assets/serial/frame-decode-8N1.svg)
-
-As bits: `0  0 1 0 0 1 1 1 0  1`
-
-1. First bit `0` is the start bit; last bit `1` is the stop bit – the frame is valid.
-2. The data bits in the order received (D0…D7): `0 1 0 0 1 1 1 0`.
-3. Reverse them to write the byte MSB first: `0111 0010`.
-4. `0111 0010` = `0x72` = 114 = **`'r'`**.
-
-## Example 5: sending the string `"Hi"` at 9600 8N1
-
-| Char | Hex | Binary (MSB…LSB) | Frame on the wire (S, D0…D7, Sp) |
-|------|-----|------------------|----------------------------------|
-| `'H'` | `0x48` | `0100 1000` | `0 0001 0010 1` |
-| `'i'` | `0x69` | `0110 1001` | `0 1001 0110 1` |
-
-Two characters = 2 × 10 = 20 bits → 20 × 104.17 µs ≈ **2.08 ms**. If `Serial.println("Hi")` is used, `'\r'` and `'\n'` are sent too: 4 frames ≈ 4.17 ms.
+Three characters = 3 × 10 = **30 bits** on the wire, of which 24 are data. At 9600 baud that takes 30 × 104.17 µs ≈ **3.13 ms**.
 
 ## Setting the frame in code
 
