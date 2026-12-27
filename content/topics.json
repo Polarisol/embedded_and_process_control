@@ -1,0 +1,332 @@
+{
+  "site": {
+    "title": "Embedded Systems",
+    "title_he": "מערכות משובצות",
+    "author": "Dr. Tal Alon",
+    "author_he": "ד״ר טל אלון",
+    "home": "home.md",
+    "views": "polarisol-embedded-and-process-control",
+    "teacher_files": ["js/lamp-sim.enc.json"],
+    "footer": "Embedded Systems · Dr. Tal Alon",
+    "footer_he": "מערכות משובצות · ד״ר טל אלון"
+  },
+  "lessons": [
+    {
+      "title": "Lesson 1",
+      "title_he": "שיעור 1",
+      "blurb": "Getting ready: installing everything, starting a project, using AI the right way, and binary representation.",
+      "blurb_he": "מתכוננים: מתקינים הכול, מתחילים פרויקט, משתמשים בבינה מלאכותית בצורה נכונה ולומדים ייצוג בינארי.",
+      "items": [
+        "installation",
+        "starting-a-project",
+        "using-ai",
+        "binary-representation"
+      ]
+    },
+    {
+      "title": "Lessons 2 & 3",
+      "title_he": "שיעורים 2 ו־3",
+      "blurb": "TCP/IP: how computers find each other, talk over TCP, and build a client and a server.",
+      "blurb_he": "TCP/IP: איך מחשבים מוצאים זה את זה, מדברים ב־TCP ובונים לקוח ושרת.",
+      "items": [
+        "tcp-ip"
+      ]
+    },
+    {
+      "title": "Lesson 4",
+      "title_he": "שיעור 4",
+      "blurb": "The C language: why C, the basics, strings, and what we need to remember.",
+      "blurb_he": "שפת C: למה C, היסודות, מחרוזות ומה צריך לזכור.",
+      "items": [
+        "c-language"
+      ]
+    },
+    {
+      "title": "Lesson 5",
+      "title_he": "שיעור 5",
+      "blurb": "Hands on the hardware: the breadboard, resistors, LEDs and push buttons, microcontrollers and the Nano ESP32, and state machines.",
+      "blurb_he": "ידיים על החומרה: מטריצה, נגדים, נורות LED ולחצנים, מיקרו־בקרים וה־Nano ESP32, ומכונות מצבים.",
+      "items": [
+        {
+          "unit": "electronics",
+          "only": [
+            "topics/electronics-breadboard.md",
+            "topics/electronics-resistors.md",
+            "topics/electronics-leds.md"
+          ]
+        },
+        {
+          "unit": "sensors",
+          "only": [
+            "topics/sensors-button.md",
+            "topics/sensors-buttons-advanced.md"
+          ]
+        },
+        {
+          "unit": "microcontrollers",
+          "only": [
+            "Introduction to Arduino",
+            "topics/microcontrollers-intro.md",
+            "topics/microcontrollers-nano-esp32.md",
+            "topics/microcontrollers-nano-esp32-digital.md"
+          ]
+        },
+        "state-machines"
+      ]
+    },
+    {
+      "title": "Lesson 6",
+      "title_he": "שיעור 6",
+      "blurb": "Reading the world: the Nano ESP32 digital and analog pins, waves, the potentiometer and the LDR, and the servo motor.",
+      "blurb_he": "קוראים את העולם: הפינים הדיגיטליים והאנלוגיים של ה־Nano ESP32, גלים, פוטנציומטר ו־LDR, ומנוע סרוו.",
+      "items": [
+        {
+          "unit": "microcontrollers",
+          "only": [
+            "topics/microcontrollers-nano-esp32-digital.md",
+            "topics/microcontrollers-nano-esp32-analog.md",
+            "topics/microcontrollers-waves.md"
+          ]
+        },
+        {
+          "unit": "sensors",
+          "only": [
+            "topics/sensors-potentiometer.md",
+            "topics/sensors-ldr.md"
+          ]
+        },
+        {
+          "unit": "motors",
+          "only": [
+            "topics/motors-servo.md"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lesson 7",
+      "title_he": "שיעור 7",
+      "blurb": "Talking to the board: serial communication from the frame to Arduino and PySide, then driving loads with a MOSFET and the DC motor.",
+      "blurb_he": "מדברים עם הלוח: תקשורת טורית מהמסגרת ועד Arduino ו־PySide, ואז מפעילים עומסים עם MOSFET ומנוע DC.",
+      "items": [
+        "serial-communication",
+        {
+          "unit": "electronics",
+          "only": [
+            "topics/electronics-mosfets.md"
+          ]
+        },
+        {
+          "unit": "motors",
+          "only": [
+            "topics/motors-dc.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "installation",
+      "title": "Installation",
+      "title_he": "התקנה",
+      "icon": "⬇",
+      "blurb": "What to install and how to install it (and when to install it... which is now).",
+      "blurb_he": "מה להתקין ואיך להתקין (ומתי להתקין... כלומר עכשיו).",
+      "material": "topics/install.md",
+      "videos": [
+        {
+          "title": "Full Installation Process",
+          "title_he": "תהליך התקנה מלא",
+          "youtube": "https://www.youtube.com/watch?v=vGYvn_GgbMA"
+        }
+      ]
+    },
+    {
+      "id": "starting-a-project",
+      "title": "Starting a Project",
+      "title_he": "התחלת פרויקט",
+      "icon": "📁",
+      "blurb": "A beginning is a very delicate time. Let me take you through it, step by step.",
+      "blurb_he": "התחלה היא זמן עדין מאוד. אני אוביל אתכם דרכה, צעד אחר צעד.",
+      "videos": [
+        {
+          "title": "Starting a new Project",
+          "title_he": "התחלת פרויקט חדש",
+          "youtube": "https://www.youtube.com/watch?v=PmRv_YIXFP4&feature=youtu.be"
+        }
+      ],
+      "material": "topics/starting-a-project.md"
+    },
+    {
+      "id": "using-ai",
+      "title": "Using AI",
+      "title_he": "שימוש בבינה מלאכותית",
+      "icon": "🤖",
+      "blurb": "Using AI correctly is not cheating, using it incorrectly can be extremely harmful. Don't be harmful. Things are not supposed to be too easy.",
+      "blurb_he": "שימוש נכון בבינה מלאכותית הוא לא רמאות, שימוש לא נכון יכול להזיק מאוד. אל תזיקו. דברים לא אמורים להיות קלים מדי.",
+      "material": ["topics/AIRules.md", "topics/github_copilot.md"],
+      "quizzes": ["quizzes/ai-tools-quiz.md"]
+    },
+    {
+      "id": "binary-representation",
+      "title": "Binary Rep.",
+      "title_he": "ייצוג בינארי",
+      "icon": "01",
+      "blurb": "01001000 01101001 00100001.... What? You don't understand binary yet? Let's take care of that.",
+      "blurb_he": "01001000 01101001 00100001.... מה? אתם עוד לא מבינים בינארית? בואו נטפל בזה.",
+      "material": ["topics/binary-representation.md", "topics/binary-hexadecimal.md", "topics/binary-ascii-unicode.md", "topics/binary-python-bytes.md", "topics/wwntr-binary.md"],
+      "videos": [
+        { "title": "Binary in Computers", "title_he": "בינארי במחשבים", "youtube": "1GSjbWt0c9M" },
+        { "title": "Binary and Different Bases", "title_he": "בינארי ובסיסים שונים", "youtube": "LpuPe81bc2w" },
+        { "title": "Emoji and Unicode, watch when you have time", "title_he": "אימוג'י ו-Unicode, צפו כשיש לכם זמן", "youtube": "z9HyJTO35Fg" }
+      ],
+      "quizzes": ["quizzes/binary-quiz.md"],
+      "bots": [
+        {
+          "label": "Study Bot",
+          "label_he": "בוט לימוד",
+          "description": "It's zeroes and ones. I'll walk you through it. In Hebrew!",
+          "description_he": "זה אפסים ואחדים. אני אעבור איתכם על זה. בעברית!",
+          "url": "https://share.gemini.google/aMeYuN7RjUYu"
+        }
+      ]
+
+    },
+    {
+      "id": "tcp-ip",
+      "title": "TCP/IP",
+      "title_he": "TCP/IP",
+      "icon": "🌐",
+      "blurb": "When I was a kid we used to meet each other face to face. But this is how the cool kids talk to one another these days.",
+      "blurb_he": "כשהייתי ילד היינו נפגשים פנים אל פנים. אבל ככה הילדים המגניבים מדברים זה עם זה בימינו.",
+      "material": ["topics/tcpip-internet-protocol.md", "topics/tcpip-tcp.md", "topics/tcpip-pyside-client.md", "topics/tcpip-pyside-server.md", "topics/tcpip-binary-messages.md", "topics/wwntr-tcpip.md"],
+      "quizzes": ["quizzes/tcpip-quiz.md"],
+      "bots": [
+        {
+          "label": "Study Bot",
+          "label_he": "בוט לימוד",
+          "description": "Let's learn TCP/IP together!",
+          "description_he": "בואו נלמד TCP/IP יחד!",
+          "url": "https://share.gemini.google/JBtITaKNUNA7"
+        }
+      ],
+      "videos": [
+        { "title": "Router Configuration for TCP Server", "title_he": "תצורת נתב לשרת TCP", "youtube": "tzcgtYknniQ" }
+      ]
+    },
+    {
+      "id": "c-language",
+      "title": "The C Language",
+      "title_he": "שפת C",
+      "icon": "C",
+      "blurb": "Learning C is easier than learning English. There is no past-perfect, conjugations and shit like that.",
+      "blurb_he": "ללמוד C יותר קל מללמוד אנגלית. אין פה past perfect, הטיות וכל השטויות האלה.",
+      "material": [
+        "topics/c-why-c.md",
+        "topics/c-language-basics.md",
+        "topics/c-advanced-strings.md",
+        "topics/wwntr-c.md"
+      ],
+      "videos": [
+        { "title": "Introduction to C", "title_he": "מבוא ל-C", "youtube": "dTp0c41XnrQ" }
+      ],
+      "quizzes": ["quizzes/c-quiz.md"],
+      "bots": [
+        {
+          "label": "Study Bot",
+          "label_he": "בוט לימוד",
+          "description": "Let's learn C together!",
+          "description_he": "בואו נלמד C יחד!",
+          "url": "https://share.gemini.google/cWXf07Pn3hZl"
+        }
+      ]
+    },
+    {
+      "id": "state-machines",
+      "title": "State Machines",
+      "title_he": "מכונות מצבים",
+      "icon": "⟳",
+      "blurb": "One state at a time, and always knowing what comes next.",
+      "blurb_he": "מצב אחד בכל פעם, ותמיד לדעת מה בא אחר כך.",
+      "material": ["topics/state-machines-intro.md", "topics/state-machines-switch.md"],
+      "bots": [
+        {
+          "label": "Study Bot",
+          "label_he": "בוט לימוד",
+          "description": "I'll explain state machines! It's easy.",
+          "description_he": "אני אסביר על מכונות מצבים! זה קל.",
+          "url": "https://share.gemini.google/rOUYwuzTLZPB"
+        }
+      ]
+    },
+    {
+      "id": "microcontrollers",
+      "title": "Microcontrollers",
+      "title_he": "מיקרו-בקרים",
+      "icon": "▣",
+      "blurb": "Learn the basics of microcontrollers - maybe later you'll graduate and upgrade to macrocontrollers.",
+      "blurb_he": "למדו את היסודות של מיקרו-בקרים - אולי בהמשך תסיימו את התואר ותשדרגו למאקרו-בקרים.",
+      "videos": [{ "title": "Introduction to Arduino", "title_he": "מבוא לארדואינו", "youtube": "BLrHTHUjPuw" }],
+      "material": ["topics/microcontrollers-intro.md", "topics/microcontrollers-nano-esp32.md", "topics/microcontrollers-nano-esp32-digital.md", "topics/microcontrollers-nano-esp32-analog.md", "topics/microcontrollers-waves.md", "topics/microcontrollers-millis.md"]
+    },
+    {
+      "id": "serial-communication",
+      "title": "Serial Com.",
+      "title_he": "תקשורת טורית",
+      "icon": "⇄",
+      "blurb": "There are many things that are serial, and this is where we talk about the communication thing.",
+      "blurb_he": "יש הרבה דברים טוריים, וכאן אנחנו מדברים על עניין התקשורת.",
+      "material": ["topics/serial-intro.md", "topics/serial-frame.md", "topics/serial-arduino.md", "topics/serial-pyside.md"]
+    },
+    {
+      "id": "electronics",
+      "title": "Electronics",
+      "title_he": "אלקטרוניקה",
+      "icon": "⚡",
+      "blurb": "Bringing some electricity juice to your circuits",
+      "blurb_he": "מביאים קצת מיץ חשמל למעגלים שלכם",
+      "material": ["topics/electronics-breadboard.md", "topics/electronics-resistors.md", "topics/electronics-leds.md", "topics/electronics-diodes.md", "topics/electronics-capacitors.md", "topics/electronics-mosfets.md"],
+      "links": [
+        { "label": "4project: buy electronics in Israel", "label_he": "4project: רכישת רכיבי אלקטרוניקה בישראל", "url": "https://www.4project.co.il/" },
+        { "label": "DigiKey Israel", "label_he": "DigiKey ישראל", "url": "https://www.digikey.co.il/" }
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": "Sensors",
+      "title_he": "חיישנים",
+      "icon": "📡",
+      "blurb": "I'm sensing that we're going to talk about sensors.",
+      "blurb_he": "אני חש שאנחנו הולכים לדבר על חיישנים.",
+      "material": ["topics/sensors-types.md", "topics/sensors-button.md", "topics/sensors-buttons-advanced.md", "topics/sensors-potentiometer.md", "topics/sensors-ldr.md", "topics/sensors-thermistor.md", "topics/sensors-tilt-switch.md", "topics/sensors-pir.md", "topics/sensors-ultrasonic.md", "topics/sensors-dht.md"]
+    },
+    {
+      "id": "motors",
+      "title": "Motors",
+      "title_he": "מנועים",
+      "icon": "⚙",
+      "blurb": "We like to move it move it.",
+      "blurb_he": "We like to move it move it.",
+      "material": ["topics/motors-types.md", "topics/motors-dc.md", "topics/motors-servo.md", "topics/motors-stepper.md"]
+    },
+    {
+      "id": "process-control",
+      "title": "Process Control",
+      "title_he": "בקרת תהליכים",
+      "icon": "🎛",
+      "blurb": "Join me! and together we'll control the world!",
+      "blurb_he": "הצטרפו אליי! ויחד נשלוט בעולם!",
+      "simulations": [
+        {
+          "title": "Two lamps and an LDR",
+          "title_he": "שתי נורות ו־LDR",
+          "type": "lamp-control",
+          "teacher_only": true,
+          "description": "Two incandescent lamps and an LDR share a closed chamber. The Arduino Nano ESP32 drives the lamps with PWM through MOSFETs and reads the LDR's voltage divider on A0: 0 in the dark, 3249 with one lamp fully on, 3432 with both. Lamp 1 tries to bring the reading to your target and hold it for 5 seconds. Lamp 2 can switch on halfway as a disturbance.",
+          "description_he": "שתי נורות להט ו־LDR נמצאים בתא סגור אחד. ה־Arduino Nano ESP32 מפעיל את הנורות ב־PWM דרך טרנזיסטורי MOSFET וקורא את מחלק המתח של ה־LDR ב־A0: ‏0 בחושך, 3249 כשנורה אחת דולקת במלואה, ו־3432 כששתיהן דולקות. נורה 1 מנסה להביא את הקריאה ליעד שבחרתם ולהחזיק אותה שם 5 שניות. נורה 2 יכולה להידלק באמצע כהפרעה."
+        }
+      ]
+    }
+  ]
+}
