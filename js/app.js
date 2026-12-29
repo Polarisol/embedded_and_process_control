@@ -505,6 +505,18 @@
 
   // A ```math block holds LaTeX, one formula per line, drawn with KaTeX.
   // Without KaTeX (e.g. offline) the LaTeX source stays as a code block.
+  // Code blocks get colours (syntax highlighting) from highlight.js, for any
+  // fenced block whose language it knows: ```c, ```python, ```bash ...
+  // ```arduino (or ```ino) is coloured as C++. A block with no language, or ```text, stays plain.
+  function highlightCode(root) {
+    if (!window.hljs) return;
+    if (!window.hljs.getLanguage('arduino')) window.hljs.registerAliases(['arduino', 'ino'], { languageName: 'cpp' });
+    root.querySelectorAll('pre > code[class*="language-"]').forEach((code) => {
+      const name = (code.className.match(/language-(\S+)/) || [])[1];
+      if (name && name !== 'text' && window.hljs.getLanguage(name)) window.hljs.highlightElement(code);
+    });
+  }
+
   function mathBlock(code) {
     if (!window.katex) return;
     const box = el('div', { class: 'math-block' });
@@ -583,6 +595,7 @@
         }
       });
       div.querySelectorAll('pre > code.language-math').forEach(mathBlock);
+      highlightCode(div);
       div.querySelectorAll('pre').forEach(addCopyButton);
       keepRunsLtr(div);
       return [...div.childNodes];
@@ -630,6 +643,19 @@
     return mathReady;
   }
 
+  // highlight.js (kept in js/vendor/) is only fetched for material that has code blocks.
+  let highlightReady = null;
+  function loadHighlighter() {
+    if (!highlightReady) {
+      highlightReady = new Promise((resolve) => {
+        const script = el('script', { src: 'js/vendor/highlight.min.js' });
+        script.onload = script.onerror = resolve;
+        document.head.append(script);
+      });
+    }
+    return highlightReady;
+  }
+
   const fetchText = (path) => fetchRetrying(`${CONTENT}${path}`, { cache: 'no-cache' }).then((res) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.text();
@@ -652,6 +678,7 @@
         loadMarkdownLibs(),
       ]).then(async ([text]) => {
         if (/^```math\s*$/m.test(text)) await loadMathLibs();
+        if (/^\s*```(?!math\s*$)\w/m.test(text)) await loadHighlighter();
         return text;
       });
       // Don't keep a failure, so trying again really loads the file again.
@@ -673,12 +700,12 @@
 
   const loadingText = () => el('p', { class: 'muted', text: t('Loading…') });
 
-  function materialPanel(files, key) {
+  function materialPanel(files, key, type = 'text') {
     if (!files.length) return null;
     const body = el('div');
     for (const file of files) {
       const article = el('article', { class: 'prose material' }, loadingText());
-      const views = viewCounter(key('text', file));
+      const views = viewCounter(key(type, file));
       body.append(article);
       const fill = () => loadMaterial(file)
         .then((text) => article.replaceChildren(...renderMarkdown(text)))
@@ -690,7 +717,7 @@
       fill();
       hitWhenSeen(article, views);
     }
-    return panel(t('Written material'), body);
+    return panel(type === 'cheat' ? t('Cheat sheet') : t('Written material'), body);
   }
 
   // ---------- Quizzes ----------
@@ -1136,7 +1163,7 @@
   let lineCount = 0;
   const lineItems = new WeakMap(); // line node -> its open/close handle
 
-  const LINE_TYPES = { bot: 'Bot', text: 'Text', video: 'Video', quiz: 'Quiz', sim: 'Sim', file: 'File', link: 'Link', lesson: 'Lesson' };
+  const LINE_TYPES = { cheat: 'Cheat', bot: 'Bot', text: 'Text', video: 'Video', quiz: 'Quiz', sim: 'Sim', file: 'File', link: 'Link', lesson: 'Lesson' };
 
   // Every line starts with a coloured type tag: Bot / Text / Video / Quiz / Sim / File / Link.
   function lineParts(type, label, sub, end, icon, views) {
@@ -1211,9 +1238,13 @@
     return rows;
   }
 
-  function materialLines(files, key) {
+  function materialLines(files, key, type = 'text') {
     const rows = files.map((file) => {
-      const { node, item } = expandableLine('text', t('Written material'), { views: viewCounter(key('text', file)) });
+      const fallback = type === 'cheat' ? t('Cheat sheet') : t('Written material');
+      const { node, item } = expandableLine(type, fallback, { views: viewCounter(key(type, file)) });
+      // Text items get a small picture of their topic between the tag and the title.
+      const pic = type === 'text' && window.RowPics ? window.RowPics.rowPic(file) : null;
+      if (pic) item.label.before(pic);
       item.body.classList.add('prose');
       const fill = () => loadMaterial(file)
         .then((text) => {
@@ -1236,6 +1267,9 @@
     });
     return rows;
   }
+
+  // A unit's cheat sheet: written material of its own type, shown right after the bot.
+  const cheatLines = (files, key) => materialLines(files, key, 'cheat');
 
   // The quiz is built once, so answers survive closing and reopening the line.
   function quizLines(quizzes, key) {
@@ -1276,6 +1310,23 @@
       row.addEventListener('click', views.hit);
       return row;
     });
+  }
+
+  // On a unit's page all its files are one "Files" line that opens a list of download links.
+  function filesLine(files, key) {
+    if (!files.length) return [];
+    const { node, item } = expandableLine('file', t('Files'));
+    const links = files.map((f) => {
+      const views = viewCounter(key('file', f.file));
+      const name = f.file.split('/').pop();
+      const text = el('span', { class: 'file-text' }, el('span', { class: 'file-name' }, name),
+        f.label !== name ? el('span', { class: 'file-desc' }, f.label) : null);
+      const link = el('a', { href: f.url.href, download: '' }, text, views.node);
+      link.addEventListener('click', views.hit);
+      return el('li', {}, link);
+    });
+    item.body.append(el('ul', { class: 'link-list file-list' }, ...links));
+    return [node];
   }
 
   function linkLines(links, key) {
@@ -1443,11 +1494,12 @@
       if (root.dataset.view === 'list') {
         const rows = [
           ...botLines(asList(topic.bots), key),
+          ...cheatLines(asList(topic.cheatsheet), key),
           ...videoLines(asList(topic.videos), key),
           ...materialLines(asList(topic.material), key),
           ...quizLines(quizEntries(topic.quizzes), key),
           ...simLines(simEntries(topic.simulations), key),
-          ...fileLines(fileEntries(topic.files), key),
+          ...filesLine(fileEntries(topic.files), key),
           ...linkLines(asList(topic.links), key),
         ];
         sections = rows.length ? [el('div', { class: 'line-list topic-lines' }, ...rows)] : [];
@@ -1456,6 +1508,7 @@
       } else {
         sections = [
           botsPanel(asList(topic.bots), topic, key),
+          materialPanel(asList(topic.cheatsheet), key, 'cheat'),
           videosPanel(asList(topic.videos), key),
           materialPanel(asList(topic.material), key),
           quizPanel(quizEntries(topic.quizzes), key),
@@ -1514,6 +1567,10 @@
         const md = await load(file);
         add(topic, 'text', file, firstHeading(md) || t('Written material'), plainText(md));
       }
+      for (const file of asList(topic.cheatsheet)) {
+        const md = await load(file);
+        add(topic, 'cheat', file, firstHeading(md) || t('Cheat sheet'), plainText(md));
+      }
       for (const q of quizEntries(topic.quizzes)) {
         const md = await load(q.file);
         add(topic, 'quiz', q, pick(q, 'title') || firstHeading(md) || t('Quiz'), plainText(md));
@@ -1560,12 +1617,13 @@
     return `${start ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`;
   }
 
-  const LINE_BUILDERS = { bot: botLines, video: videoLines, text: materialLines, quiz: quizLines, sim: simLines, file: fileLines, link: linkLines };
+  const LINE_BUILDERS = { cheat: cheatLines, bot: botLines, video: videoLines, text: materialLines, quiz: quizLines, sim: simLines, file: fileLines, link: linkLines };
 
   // The item's usual line, plus the topic it comes from and (in a search) a piece of the matching text.
   function resultLine(item, words) {
     const key = (type, ref) => viewKey(item.topic.id, type, ref);
-    const node = LINE_BUILDERS[item.type]([item.src], key)[0];
+    // A run of files (in a lesson) becomes one Files line, like on the unit page.
+    const node = item.files ? filesLine(item.files, key)[0] : LINE_BUILDERS[item.type]([item.src], key)[0];
     const line = node.classList.contains('line') ? node : node.querySelector('.line');
     const label = line.querySelector('.line-label');
     const sub = line.querySelector('.line-sub');
@@ -1633,6 +1691,7 @@
     const of = (type, list) => list.map((src) => ({ topic, type, src }));
     return [
       ...of('bot', asList(topic.bots).filter((b) => safeUrl(b.url))),
+      ...of('cheat', asList(topic.cheatsheet)),
       ...of('video', asList(topic.videos).filter((v) => youtubeId(v))),
       ...of('text', asList(topic.material)),
       ...of('quiz', quizEntries(topic.quizzes)),
@@ -1647,6 +1706,18 @@
     const s = item.src;
     if (typeof s === 'string') return [s];
     return [s.file, s.title, s.label, s.url, s.youtube].filter((n) => typeof n === 'string');
+  }
+
+  // Files that follow each other and come from the same unit are shown as one Files item.
+  function groupFiles(items) {
+    const out = [];
+    for (const item of items) {
+      const last = out[out.length - 1];
+      if (item.type !== 'file') out.push(item);
+      else if (last && last.files && last.topic === item.topic) last.files.push(item.src);
+      else out.push({ ...item, files: [item.src] });
+    }
+    return out;
   }
 
   function lessonItems(lesson, topics) {
@@ -1691,11 +1762,8 @@
     document.title = `${t('Lessons')} · ${siteTitle}`;
     const rows = lessons.map((lesson, i) => {
       const n = i + 1;
-      const items = lessonItems(lesson, topics);
-      const units = [...new Set(items.map((item) => pick(item.topic, 'title') || item.topic.id))];
-      const sub = [plural(items.length, '{n} item', '{n} items'), units.join(', ')].join(' · ');
       return el('a', { class: 'line', 'data-type': 'lesson', href: topicHref(lessonId(n)), 'data-route': lessonId(n) },
-        ...lineParts('lesson', lessonTitle(lesson, n), sub, t('→')));
+        ...lineParts('lesson', lessonTitle(lesson, n), null, t('→')));
     });
     main.replaceChildren(
       pageHead(LESSONS_ICON, t('Lessons'), t('The material of each lesson, gathered from the units.')),
@@ -1714,7 +1782,7 @@
     }
     const title = lessonTitle(lesson, n);
     document.title = `${title} · ${siteTitle}`;
-    const rows = lessonItems(lesson, topics).map((item) => resultLine(item, null));
+    const rows = groupFiles(lessonItems(lesson, topics)).map((item) => resultLine(item, null));
     main.replaceChildren(
       pageHead(LESSONS_ICON, title, pick(lesson, 'blurb'), back),
       el('div', { class: 'topic-body' }, rows.length ? el('div', { class: 'line-list topic-lines' }, ...rows) : null),

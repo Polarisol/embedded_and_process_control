@@ -12,8 +12,8 @@
   },
   "lessons": [
     {
-      "title": "Lesson 1",
-      "title_he": "שיעור 1",
+      "title": "Lesson 1 - Introduction and Binary Representation",
+      "title_he": "שיעור 1 - מבוא וייצוג בינארי",
       "blurb": "Getting ready: installing everything, starting a project, using AI the right way, and binary representation.",
       "blurb_he": "מתכוננים: מתקינים הכול, מתחילים פרויקט, משתמשים בבינה מלאכותית בצורה נכונה ולומדים ייצוג בינארי.",
       "items": [
@@ -24,8 +24,8 @@
       ]
     },
     {
-      "title": "Lessons 2 & 3",
-      "title_he": "שיעורים 2 ו־3",
+      "title": "Lessons 2 & 3 - TCP/IP Networking",
+      "title_he": "שיעורים 2 ו־3 - רשתות TCP/IP",
       "blurb": "TCP/IP: how computers find each other, talk over TCP, and build a client and a server.",
       "blurb_he": "TCP/IP: איך מחשבים מוצאים זה את זה, מדברים ב־TCP ובונים לקוח ושרת.",
       "items": [
@@ -33,8 +33,8 @@
       ]
     },
     {
-      "title": "Lesson 4",
-      "title_he": "שיעור 4",
+      "title": "Lesson 4 - The C Language",
+      "title_he": "שיעור 4 - שפת C",
       "blurb": "The C language: why C, the basics, strings, and what we need to remember.",
       "blurb_he": "שפת C: למה C, היסודות, מחרוזות ומה צריך לזכור.",
       "items": [
@@ -42,8 +42,8 @@
       ]
     },
     {
-      "title": "Lesson 5",
-      "title_he": "שיעור 5",
+      "title": "Lesson 5 - Electronics, Microcontrollers and State Machines",
+      "title_he": "שיעור 5 - אלקטרוניקה, מיקרו־בקרים ומכונות מצבים",
       "blurb": "Hands on the hardware: the breadboard, resistors, LEDs and push buttons, microcontrollers and the Nano ESP32, and state machines.",
       "blurb_he": "ידיים על החומרה: מטריצה, נגדים, נורות LED ולחצנים, מיקרו־בקרים וה־Nano ESP32, ומכונות מצבים.",
       "items": [
@@ -75,8 +75,8 @@
       ]
     },
     {
-      "title": "Lesson 6",
-      "title_he": "שיעור 6",
+      "title": "Lesson 6 - Digital and Analog Pins, Sensors and the Servo Motor",
+      "title_he": "שיעור 6 - פינים דיגיטליים ואנלוגיים, חיישנים ומנוע סרוו",
       "blurb": "Reading the world: the Nano ESP32 digital and analog pins, waves, the potentiometer and the LDR, and the servo motor.",
       "blurb_he": "קוראים את העולם: הפינים הדיגיטליים והאנלוגיים של ה־Nano ESP32, גלים, פוטנציומטר ו־LDR, ומנוע סרוו.",
       "items": [
@@ -104,8 +104,8 @@
       ]
     },
     {
-      "title": "Lesson 7",
-      "title_he": "שיעור 7",
+      "title": "Lesson 7 - Serial Communication, MOSFETs and the DC Motor",
+      "title_he": "שיעור 7 - תקשורת טורית, MOSFET ומנוע DC",
       "blurb": "Talking to the board: serial communication from the frame to Arduino and PySide, then driving loads with a MOSFET and the DC motor.",
       "blurb_he": "מדברים עם הלוח: תקשורת טורית מהמסגרת ועד Arduino ו־PySide, ואז מפעילים עומסים עם MOSFET ומנוע DC.",
       "items": [

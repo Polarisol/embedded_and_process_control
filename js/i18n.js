@@ -82,6 +82,8 @@
     'Video {n}': 'סרטון {n}',
     'YouTube video': 'סרטון YouTube',
     'Written material': 'חומר כתוב',
+    'Cheat': 'שליף',
+    'Cheat sheet': 'שליף',
     'Quizzes': 'בחנים',
     'Simulation': 'הדמיה',
     'Simulations': 'הדמיות',

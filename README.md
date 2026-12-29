@@ -27,14 +27,15 @@ All content lives in `content/`. You never need to edit the HTML or JavaScript.
 | `icon`     | A symbol or emoji for the topic, e.g. `☀`, `{ }`, `∑` |
 | `blurb`    | One-line description |
 | `videos`   | List of `{ "title": "...", "youtube": "<link or video ID>" }`. Add `"start": 90` to start at 1:30 |
-| `material` | Path to a Markdown file inside `content/`, e.g. `"topics/my-topic.md"`. It can also be a list of files |
+| `material` | Path to a Markdown file inside `content/`, e.g. `"topics/my-topic.md"`. It can also be a list of files. Each text item shows a small picture of its topic before its title; the pictures are drawn in `js/row-pics.js`, keyed by file name (add one there for a new file, or it shows no picture). Files named `wwntr-...` share one sticky-note picture |
+| `cheatsheet` | Path to a short Markdown cheat sheet inside `content/`: only the most important "you want this, write this" commands of the unit, one short example each. It is shown as the unit's second item, right after the bot, with a yellow Cheat tag, and stays closed until clicked. Its Hebrew version goes in `content/he/` like any other note |
 | `bots`     | List of `{ "label": "...", "description": "...", "url": "https://..." }`. Each bot appears **at the top** of the topic as an animated robot. `description` is what the robot "says" in its speech bubble. |
 | `quizzes`  | Path to a quiz file inside `content/`, e.g. `"quizzes/my-quiz.md"`, or a list of them. See **Write a quiz** below |
 | `simulations` | List of `{ "title": "...", "type": "grid-path", "description": "..." }`. An interactive demo inside the page. `grid-path` is a 10 x 10 grid where students place a start, a goal and walls, and watch BFS, DFS or A* search. `lamp-control` is a light chamber with two lamps and an LDR, controlled by open loop, on/off or PID |
-| `files`    | List of `{ "label": "...", "file": "files/my-code.zip" }` for files students download. Put the file in `content/files/`. A bare path or a list of paths works too, and then the file name is the label |
+| `files`    | List of `{ "label": "...", "file": "files/my-code.zip" }` for files students download. Put the file in `content/files/`. On the unit's page, and on lesson pages, they are gathered in one **Files** item that opens a list of download links (in a lesson, one per unit). A bare path or a list of paths works too, and then the file name is the label |
 | `links`    | List of `{ "label": "...", "url": "https://..." }`. A file in `assets/` works too, e.g. `"assets/worksheet.pdf"` |
 
-3. Write your notes in `content/topics/<something>.md` using Markdown: `# Heading`, `**bold**`, `- lists`, tables and code blocks. Put images in `assets/` and reference them as `![description](assets/picture.png)`.
+3. Write your notes in `content/topics/<something>.md` using Markdown: `# Heading`, `**bold**`, `- lists`, tables and code blocks. Put images in `assets/` and reference them as `![description](assets/picture.png)`. Start each code block with its language (```` ```c ````, ```` ```python ````, ```` ```bash ````, ```` ```arduino ````, ...) and the site colours it automatically; a block with no language, or ```` ```text ````, stays plain.
 
 Any field can be left out, and its section won't appear on the page.
 
@@ -58,8 +59,8 @@ Add a block to the `lessons` list in `content/topics.json` (lessons are numbered
 
 ```json
 {
-  "title": "Lesson 1",
-  "title_he": "שיעור 1",
+  "title": "Lesson 1 - Introduction and Binary Representation",
+  "title_he": "שיעור 1 - מבוא וייצוג בינארי",
   "blurb": "One line about the lesson",
   "items": [
     "installation",
@@ -75,7 +76,7 @@ Each entry in `items` is one of:
 - a file (written material or a quiz), for just that item;
 - `{ "unit": "...", "only": [...] }`, for some of a unit's items, named by their file or by their English title (a video's or bot's title).
 
-Items appear exactly as on their unit's page, with the unit's name under each one, and the Hebrew version uses the same Hebrew files and titles. If a name doesn't match anything, the browser console (F12) shows a warning that names it.
+Give each lesson a title that names its topics. On the Lessons page only the title shows. Items appear exactly as on their unit's page, with the unit's name under each one, and the Hebrew version uses the same Hebrew files and titles. If a name doesn't match anything, the browser console (F12) shows a warning that names it.
 
 ## Write a quiz
 
