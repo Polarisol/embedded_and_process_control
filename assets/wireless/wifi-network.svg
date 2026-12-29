@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 330" width="768" height="330" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker></defs>
+<rect width="768" height="330" rx="10" fill="#ffffff"/>
+<text x="384.0" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">On Wi-Fi, the board is one more device on the network</text>
+<path d="M350,90 L344,58" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+<path d="M418,90 L424,58" stroke="#374151" stroke-width="4" stroke-linecap="round"/>
+<rect x="328" y="88" width="112" height="34" rx="8" fill="#374151"/>
+<circle cx="352" cy="105" r="3" fill="#4ade80"/>
+<circle cx="366" cy="105" r="3" fill="#4ade80"/>
+<circle cx="380" cy="105" r="3" fill="#4ade80"/>
+<circle cx="394" cy="105" r="3" fill="#60a5fa"/>
+<text x="384" y="142" font-size="13" text-anchor="middle" fill="#111827" font-weight="bold">Wi-Fi router "MyWiFi"</text>
+<rect x="92" y="174" width="116" height="74" rx="5" fill="#1f2937"/>
+<rect x="98" y="180" width="104" height="62" rx="2" fill="#f8fafc"/>
+<path d="M78,250 L222,250 L212,260 L88,260 Z" fill="#9ca3af"/>
+<text x="150" y="286" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Computer</text>
+<text x="150" y="304" font-size="13" text-anchor="middle" fill="#1d4ed8" font-family="Menlo, Consolas, monospace">192.168.1.20</text>
+<rect x="543.0" y="179.0" width="150" height="70" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+<rect x="531.0" y="203" width="16" height="22" rx="4" fill="#d1d5db" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="557.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="557.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="571.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="571.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="585.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="585.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="599.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="599.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="613.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="613.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="627.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="627.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="641.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="641.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="655.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="655.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<circle cx="669.0" cy="187.0" r="3.2" fill="#d4a017"/><circle cx="669.0" cy="241.0" r="3.2" fill="#d4a017"/>
+<rect x="604" y="200" width="38" height="28" rx="3" fill="#cbd5e1" stroke="#94a3b8"/>
+<text x="623" y="218" font-size="9" font-weight="bold" text-anchor="middle" fill="#334155">ESP32</text>
+<text x="618" y="286" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Nano ESP32</text>
+<text x="618" y="304" font-size="13" text-anchor="middle" fill="#1d4ed8" font-family="Menlo, Consolas, monospace">192.168.1.50</text>
+<path d="M222,176 L322,118" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M446,118 L556,176" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="276" cy="160" r="3.5" fill="#15803d"/>
+<path d="M270.3,154.3 A8,8 0 0 1 281.7,154.3" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<path d="M265.4,149.4 A15,15 0 0 1 286.6,149.4" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="500" cy="160" r="3.5" fill="#15803d"/>
+<path d="M494.3,154.3 A8,8 0 0 1 505.7,154.3" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<path d="M489.4,149.4 A15,15 0 0 1 510.6,149.4" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<text x="250" y="132" font-size="12" text-anchor="middle" fill="#15803d" font-weight="bold">Wi-Fi</text>
+<text x="530" y="132" font-size="12" text-anchor="middle" fill="#15803d" font-weight="bold">Wi-Fi</text>
+<path d="M232,220 L528,220" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ab)"/>
+<text x="384" y="210" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Menlo, Consolas, monospace">light=1834</text>
+<path d="M528,248 L232,248" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#ap)"/>
+<text x="384" y="270" font-size="13" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-family="Menlo, Consolas, monospace">LED ON</text>
+<text x="384" y="310" font-size="13" text-anchor="middle" fill="#6b7280">text lines over TCP, port 5000</text>
+</svg>

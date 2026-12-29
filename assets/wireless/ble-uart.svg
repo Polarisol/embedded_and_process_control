@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 376" width="768" height="376" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker></defs>
+<rect width="768" height="376" rx="10" fill="#ffffff"/>
+<text x="384.0" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">Bluetooth LE: a "serial port" made of two characteristics</text>
+<circle cx="70" cy="64" r="13" fill="#1d4ed8"/><text x="70" y="69" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">1</text>
+<text x="92" y="62" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">advertise</text>
+<text x="92" y="79" font-size="12" text-anchor="start" fill="#6b7280">"I'm Nano-ESP32!"</text>
+<path d="M220,66 L256,66" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="290" cy="64" r="13" fill="#1d4ed8"/><text x="290" y="69" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">2</text>
+<text x="312" y="62" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">connect</text>
+<text x="312" y="79" font-size="12" text-anchor="start" fill="#6b7280">the phone connects</text>
+<path d="M440,66 L476,66" fill="none" stroke="#111827" stroke-width="2" marker-end="url(#ak)"/>
+<circle cx="510" cy="64" r="13" fill="#1d4ed8"/><text x="510" y="69" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">3</text>
+<text x="532" y="62" font-size="14" text-anchor="start" fill="#111827" font-weight="bold">exchange</text>
+<text x="532" y="79" font-size="12" text-anchor="start" fill="#6b7280">write and notify</text>
+<rect x="51.0" y="127.0" width="118" height="210" rx="14" fill="#1f2937"/>
+<rect x="58.0" y="143.0" width="104" height="178" rx="3" fill="#ffffff"/>
+<rect x="96" y="133.0" width="28" height="4" rx="2" fill="#4b5563"/>
+<rect x="58.0" y="143.0" width="104" height="22" fill="#1d4ed8"/><text x="110" y="158.0" font-size="12" text-anchor="middle" fill="#fff" font-weight="bold">UART</text>
+<text x="64.0" y="185.0" font-size="10.5" text-anchor="start" fill="#7c3aed" font-family="Menlo, Consolas, monospace">light=1830</text>
+<text x="64.0" y="203.0" font-size="10.5" text-anchor="start" fill="#7c3aed" font-family="Menlo, Consolas, monospace">light=1834</text>
+<text x="64.0" y="221.0" font-size="10.5" text-anchor="start" fill="#15803d" font-family="Menlo, Consolas, monospace">&gt; LED ON</text>
+<text x="64.0" y="239.0" font-size="10.5" text-anchor="start" fill="#7c3aed" font-family="Menlo, Consolas, monospace">light=1841</text>
+<rect x="62.0" y="293.0" width="96" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="68.0" y="308.0" font-size="10.5" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">LED ON</text>
+<text x="110" y="356" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Phone (client)</text>
+<rect x="440" y="116" width="300" height="226" rx="10" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+<text x="590" y="140" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold">Nano ESP32 (server)</text>
+<circle cx="712" cy="140" r="3.5" fill="#a7f3d0"/>
+<path d="M707.1,135.1 A7,7 0 0 1 716.9,135.1" fill="none" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+<path d="M702.8,130.8 A13,13 0 0 1 721.2,130.8" fill="none" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+<rect x="460" y="154" width="260" height="172" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+<text x="590" y="176" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Nordic UART Service</text>
+<text x="590" y="192" font-size="11" text-anchor="middle" fill="#6b7280" font-family="Menlo, Consolas, monospace">6E400001-...</text>
+<rect x="476" y="206" width="228" height="50" rx="6" fill="#f3e8ff" stroke="#c4b5fd" stroke-width="2"/>
+<text x="490" y="226" font-size="14" text-anchor="start" fill="#15803d" font-weight="bold">RX</text>
+<text x="522" y="226" font-size="11" text-anchor="start" fill="#6b7280" font-family="Menlo, Consolas, monospace">6E400002-...</text>
+<text x="490" y="246" font-size="12" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">onWrite() runs</text>
+<rect x="476" y="266" width="228" height="50" rx="6" fill="#f3e8ff" stroke="#c4b5fd" stroke-width="2"/>
+<text x="490" y="286" font-size="14" text-anchor="start" fill="#7c3aed" font-weight="bold">TX</text>
+<text x="522" y="286" font-size="11" text-anchor="start" fill="#6b7280" font-family="Menlo, Consolas, monospace">6E400003-...</text>
+<text x="490" y="306" font-size="12" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">setValue() + notify()</text>
+<path d="M176,222 L470,231" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#ag)"/>
+<text x="318" y="212" font-size="13" text-anchor="middle" fill="#15803d" font-weight="bold" font-family="Menlo, Consolas, monospace">write "LED ON"</text>
+<path d="M470,291 L176,282" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#ap)"/>
+<text x="318" y="306" font-size="13" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-family="Menlo, Consolas, monospace">notify "light=1834"</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 392" width="768" height="392" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker></defs>
+<rect width="768" height="392" rx="10" fill="#ffffff"/>
+<text x="384.0" y="28" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">The browser asks for a page, the board answers</text>
+<rect x="45.0" y="87.0" width="150" height="270" rx="14" fill="#1f2937"/>
+<rect x="52.0" y="103.0" width="136" height="238" rx="3" fill="#ffffff"/>
+<rect x="106" y="93.0" width="28" height="4" rx="2" fill="#4b5563"/>
+<rect x="52.0" y="103.0" width="136" height="24" fill="#e5e7eb"/><text x="58.0" y="119.0" font-size="10.5" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">192.168.1.50</text>
+<text x="60.0" y="157.0" font-size="18" text-anchor="start" fill="#111827" font-weight="bold">Nano ESP32</text>
+<text x="60.0" y="187.0" font-size="12.5" text-anchor="start" fill="#111827">LED is</text>
+<text x="104.0" y="187.0" font-size="12.5" text-anchor="start" fill="#111827" font-weight="bold">ON</text>
+<text x="60.0" y="213.0" font-size="12.5" text-anchor="start" fill="#111827">Light: 1834</text>
+<rect x="60.0" y="229.0" width="40" height="22" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="2.5"/><text x="80.0" y="244.0" font-size="11" text-anchor="middle" fill="#111827">ON</text>
+<rect x="106.0" y="229.0" width="44" height="22" rx="3" fill="#e5e7eb" stroke="#9ca3af"/><text x="128.0" y="244.0" font-size="11" text-anchor="middle" fill="#111827">OFF</text>
+<text x="80.0" y="271.0" font-size="11" text-anchor="middle" fill="#c2410c" font-weight="bold">tap ON</text>
+<text x="120" y="374" font-size="14" text-anchor="middle" fill="#111827" font-weight="bold">Browser</text>
+<rect x="470" y="70" width="276" height="280" rx="10" fill="#0f766e" stroke="#115e59" stroke-width="2"/>
+<text x="608" y="96" font-size="15" text-anchor="middle" fill="#ffffff" font-weight="bold">Nano ESP32</text>
+<text x="608" y="116" font-size="12" text-anchor="middle" fill="#ccfbf1" font-family="Menlo, Consolas, monospace">server.handleClient()</text>
+<rect x="488" y="134" width="240" height="32" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+<text x="500" y="155" font-size="13" text-anchor="start" fill="#111827" font-weight="bold" font-family="Menlo, Consolas, monospace">"/"</text>
+<text x="560" y="155" font-size="13" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">→ handleRoot()</text>
+<rect x="488" y="174" width="240" height="32" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+<text x="500" y="195" font-size="13" text-anchor="start" fill="#111827" font-weight="bold" font-family="Menlo, Consolas, monospace">"/on"</text>
+<text x="560" y="195" font-size="13" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">→ handleOn()</text>
+<rect x="488" y="214" width="240" height="32" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+<text x="500" y="235" font-size="13" text-anchor="start" fill="#111827" font-weight="bold" font-family="Menlo, Consolas, monospace">"/off"</text>
+<text x="560" y="235" font-size="13" text-anchor="start" fill="#111827" font-family="Menlo, Consolas, monospace">→ handleOff()</text>
+<text x="608" y="278" font-size="12.5" text-anchor="middle" fill="#ffffff">turn the LED on,</text>
+<text x="608" y="296" font-size="12.5" text-anchor="middle" fill="#ffffff">then send the page back</text>
+<circle cx="608" cy="326" r="9" fill="#fde047" stroke="#facc15" stroke-width="3"/><text x="624" y="331" font-size="12" text-anchor="start" fill="#fde047" font-weight="bold">LED</text>
+<path d="M104.0,240.0 L484,190" fill="none" stroke="#c2410c" stroke-width="3" marker-end="url(#ao)"/>
+<text x="300" y="196" font-size="13.5" text-anchor="middle" fill="#c2410c" font-weight="bold" font-family="Menlo, Consolas, monospace">1. request  /on</text>
+<path d="M484,300 L200,300" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#ab)"/>
+<text x="338" y="290" font-size="13.5" text-anchor="middle" fill="#1d4ed8" font-weight="bold" font-family="Menlo, Consolas, monospace">2. the page (HTML)</text>
+<text x="338" y="320" font-size="11" text-anchor="middle" fill="#6b7280" font-family="Menlo, Consolas, monospace">server.send(200, "text/html", html)</text>
+</svg>

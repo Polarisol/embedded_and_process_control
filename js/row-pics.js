@@ -150,6 +150,18 @@
       `<rect x="8" y="14" width="26" height="2.4" rx="1" fill="#9bc9b0"/><rect x="8" y="19.5" width="20" height="2.4" rx="1" fill="#9bc9b0"/><rect x="8" y="25" width="14" height="6" rx="1.5" fill="#2f8a5b"/>` +
       `<path d="M38 20 H44" stroke="#475569" stroke-width="2.4"/><rect x="44" y="14" width="10" height="12" rx="1.5" fill="#475569"/><rect x="46.5" y="17" width="5" height="6" rx=".8" fill="#c9d1d9"/>`,
 
+    // ---------- Wifi & Bluetooth ----------
+    'wireless-wifi.md': () => bg('#e7f3ff') +
+      [8, 15, 22].map((r) => `<path d="M${29 - r * 0.72} ${33 - r * 0.69} A${r} ${r} 0 0 1 ${29 + r * 0.72} ${33 - r * 0.69}" fill="none" stroke="#3d7bff" stroke-width="3.6" stroke-linecap="round"/>`).join('') +
+      `<circle cx="29" cy="33" r="3.2" fill="#3d7bff"/>`,
+    'wireless-bluetooth.md': () => bg('#1d4ed8') +
+      `<path d="M22 14 L36 27 L29 33.5 V6.5 L36 13 L22 26" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<circle cx="14" cy="20" r="1.8" fill="#93c5fd"/><circle cx="44" cy="20" r="1.8" fill="#93c5fd"/>`,
+    'wireless-web-server.md': () => bg('#fff4e0') + win(5, 5, 48, 30, '#e8833a') +
+      `<rect x="9" y="13" width="20" height="3" rx="1" fill="#1f2937"/><rect x="9" y="19" width="15" height="2" rx="1" fill="#c9b8a6"/>` +
+      `<rect x="9" y="25" width="10" height="6" rx="1.5" fill="#e8833a"/><rect x="21" y="25" width="10" height="6" rx="1.5" fill="#fff" stroke="#e8833a"/>` +
+      `<circle cx="43" cy="23" r="6.5" fill="none" stroke="#3d7bff" stroke-width="1.6"/><path d="M36.5 23 H49.5 M43 16.5 C39.5 20 39.5 26 43 29.5 M43 16.5 C46.5 20 46.5 26 43 29.5" fill="none" stroke="#3d7bff" stroke-width="1.2"/>`,
+
     // ---------- Electronics ----------
     'electronics-breadboard.md': () => bg('#f4f4f6') +
       `<rect x="3" y="4" width="52" height="32" rx="2" fill="#fff" stroke="#d1d5db"/>` +

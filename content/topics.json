@@ -280,6 +280,15 @@
       "material": ["topics/serial-intro.md", "topics/serial-frame.md", "topics/serial-arduino.md", "topics/serial-pyside.md"]
     },
     {
+      "id": "wifi-bluetooth",
+      "title": "Wifi & Bluetooth",
+      "title_he": "Wifi ו-Bluetooth",
+      "icon": "📶",
+      "blurb": "Look ma, no wires! Talking to the board over Wi-Fi and Bluetooth.",
+      "blurb_he": "תראי אמא, בלי חוטים! מדברים עם הכרטיס ב-Wi-Fi וב-Bluetooth.",
+      "material": ["topics/wireless-wifi.md", "topics/wireless-bluetooth.md", "topics/wireless-web-server.md"]
+    },
+    {
       "id": "electronics",
       "title": "Electronics",
       "title_he": "אלקטרוניקה",
